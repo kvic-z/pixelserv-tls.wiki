@@ -1,8 +1,11 @@
 ## What's new in vXXXXXX
 * Support for intermediate CA certificates
 * Removal of arbitrary limitation on the subject of CA certificates
-* Cosmetic changes to HTML version of servstats
-* Speed up of automatic certificate generation
+* New calculations of average length of request (avg) and average processing time (tav)
+* Moved to pthread for all multiprocessing. Better performance overall.
+* New HTML stats page
+
+Please refer to ChangeLog for more details. Below describes how to use intermediate CA certificates, new key feature in this version.
 
 ## Intermediate CA certificates
 Pixelserv-tls was introduced with using a self-signed root CA certificate for signing automatically generated certificates for ad servers. In SOHO environments without in-house issues of certificates, a freshly prepared root CA certificate is the easiest way to start using Pixelserv-tls and tracking ad requests over HTTPS.
