@@ -88,7 +88,7 @@ OPTIONS
        -t STATS_TXT_URL
 	      Customize the path where pixelserv-tls shall  respond  with  the
 	      plain text verson of server statistics page. If omitted, default
-	      is '/servstats'.
+	      is '/servstats.txt'.
 
        -T MAX_THREADS
 	      Set the limit on maximum	number	of  concurrent	threads.  pix-
