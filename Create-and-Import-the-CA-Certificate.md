@@ -45,6 +45,6 @@ Firefox manages its own repository of CA certificates. Follow this [Firefox guid
 
 Follow this [guide](https://support.securly.com/hc/en-us/articles/206081828-How-to-manually-install-the-Securly-SSL-certificate-in-Chrome).
 
-### Ubuntu Linux
+#### Ubuntu Linux
 
 Perhaps apply to Debian too. Follow this [guide](https://askubuntu.com/a/94861).
