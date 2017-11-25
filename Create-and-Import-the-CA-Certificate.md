@@ -40,3 +40,11 @@ Note: With the release of macOS Sierra, re-adding the CA after OS update is no l
 Chrome/IE/Edge uses CA certificates from Windows system-wide repository. Follow this [Windows guide](https://support.comodo.com/index.php?/comodo/Knowledgebase/Article/View/636/17/) carefully to add ca.cert into the system-wide Root CAs.
 
 Firefox manages its own repository of CA certificates. Follow this [Firefox guide](https://wiki.wmtransfer.com/projects/webmoney/wiki/Installing_root_certificate_in_Mozilla_Firefox).
+
+#### ChromeOS
+
+Follow this [guide](https://support.securly.com/hc/en-us/articles/206081828-How-to-manually-install-the-Securly-SSL-certificate-in-Chrome).
+
+### Ubuntu Linux
+
+Perhaps apply to Debian too. Follow this [guide](https://askubuntu.com/a/94861).
