@@ -11,7 +11,7 @@ SYNOPSIS
        pixelserv-tls [ip_addr | hostname] [-2] [-f] [-k HTTPS_PORT]  [-l]  [-l
        LEVEL]	[-n   IFACE]   [-o  SELECT_TIMEOUT]  [-O  KEEPALIVE_TIME]  [-p
        HTTP_PORT] [-R] [-s STATS_HTML_URL] [-t STATS_TXT_URL] [-T MAX_THREADS]
-       [-u USER] [-z PATH_CERTS]
+       [-u USER] [-z CERT_PATH]
 
 
 DESCRIPTION
@@ -102,7 +102,7 @@ OPTIONS
 	      Set  the	user  account  pixelserv-tls  shall use after dropping
 	      root. Default is 'nobody'.
 
-       -z DIR_CERTS
+       -z CERT_PATH
 	      pixelserv-tls will read the CA certificate (ca.crt) and its pri-
 	      vate  key (ca.key) from this directory on startup. Automatically
 	      generated certificates will also be saved to this directory.  If
