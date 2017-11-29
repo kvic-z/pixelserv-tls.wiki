@@ -16,7 +16,7 @@
 **servstats page**
 
 9. [What is the servstats page?](FAQ#9-what-is-the-servstats-page)
-10. [Why is my 'rmx' greater a few hundred kilobytes?](FAQ#10-why-is-my-rmx-greater-a-few-hundred-kilobytes)
+10. [Why is my 'rmx' a few hundred kilobytes?](FAQ#10-why-is-my-rmx-greater-a-few-hundred-kilobytes)
 11. [Why is my 'tav' 0ms?](FAQ#11-why-is-my-tav-0ms)
 
 ## General
