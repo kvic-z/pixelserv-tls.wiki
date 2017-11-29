@@ -5,7 +5,7 @@
 2. [Why would I want pixelserv-tls](FAQ#2-why-would-i-want-pixelserv-tls)
 3. [What is Root CA certificate and what are the other certificates?](FAQ#3-what-is-root-ca-certificate-and-what-are-the-other-certificates)
 4. [Does pixelserv-tls exposure to MITM attacks?](FAQ#4-does-pixelserv-tls-exposure-to-mitm-attacks)
-5. [What is in the naming scheme change in versions starting with v2 release?](FAQ#5-what-is-in-the-naming-scheme-change-in-versions-starting-with-v2-release)
+5. [What is about the v2 naming scheme change in versions?](FAQ#5-what-is-in-the-v2-naming-scheme-change-in-versions)
 
 **Running pixelserv-tls**
 
@@ -53,7 +53,7 @@ In a large organisation, your admin may run pixelserv-tls on your organisation's
 
 Last but not least, you should be very cautious about being asked to import a self-signed certificate by a person who you do not trust. That is good practice in general.
 
-#### 5. What is in the naming scheme change in versions starting with v2 release?
+#### 5. What is about the v2 naming scheme change in versions?
 
 To clean up the clutter, v2 reverts back to a traditional way, MAJOR.MINOR.MICRO naming scheme. The first version number for v2 release is v2.0.0. Previous versions (v35.HZ15.Kc to v35.HZ12.Kk) from the past two years were considered pixelserv-tls v1.x.
 
