@@ -1,8 +1,8 @@
-
-### pixelserv-tls binaries are available on these platforms
-
-* Any Linux systems that support OpenSSL >=1.0.2
+# Binary packages
 * All platforms supported by [Entware-ng](https://github.com/Entware-ng/Entware-ng)
+
+# Compile from source
+* Any Linux systems that support OpenSSL >=1.0.2
 
 
 
