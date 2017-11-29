@@ -1,4 +1,4 @@
-### Table of Contents
+## Table of Contents
 
 1. [FAQ](/kvic-z/pixelserv-tls/wiki/FAQ)
 2. [Create and Import the CA Certificate](/kvic-z/pixelserv-tls/wiki/Create-and-Import-the-CA-Certificate)
