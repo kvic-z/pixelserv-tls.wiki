@@ -1,4 +1,4 @@
-### Table of Contents
+## Table of Contents
 **General**
 
 1. [What is pixelserv-tls?](FAQ#1-what-is-pixelserv-tls)
