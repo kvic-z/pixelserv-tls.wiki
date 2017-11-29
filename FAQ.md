@@ -13,7 +13,7 @@
 7. [Can I use an intermediate CA certificate as the CA certificate in pixelserv-tls?](FAQ#7-can-i-use-an-intermediate-ca-certificate-as-the-ca-certificate-in-pixelserv-tls)
 8. [How do I capture access log to file?](FAQ#8-how-do-i-capture-access-log-to-file)
 
-**servstats page**
+**Servstats Page**
 
 9. [What is the servstats page?](FAQ#9-what-is-the-servstats-page)
 10. [Why is my 'rmx' a few hundred kilobytes?](FAQ#10-why-is-my-rmx-greater-a-few-hundred-kilobytes)
@@ -83,7 +83,7 @@ Ensure that you have a robust syslog running. The access log is chatty and could
 
 For home routers supporting Entware-ng, you can consider replace your stock syslog with syslog-ng. You can find some pointes on this [blog](https://kazoo.ga/migrate-to-syslog-ng-3-8/). 
 
-## servstats page
+## Servstats Page
 
 #### 9. What is the servstats page?
 
