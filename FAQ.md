@@ -89,7 +89,7 @@ For home routers supporting Entware-ng, you can consider replace your stock sysl
 
 The servstats page displays statistical data about your adv and tracker URL requests e.g. total requests, failed HTTPS requests and etc. You can check out the [sample page](https://github.com/kvic-z/pixelserv-tls/wiki/pixelserv‑tls-servstats).
 
-#### 10. Why is my 'rmx' greater a few hundred kilobytes?
+#### 10. Why is my 'rmx' a few hundred kilobytes?
 
 'rmx' indicates the largest size in byte of URL requests e.g. HTTP GET and HTTP POST that ever hit pixelserv-tls. HTTP GET requests max out around 16KiB. High 'rmx' in hundreds of KiB indicates HTTP POST requests. Adv and tracker vendors use HTTP POST to send data collected about you back to their servers.
 
