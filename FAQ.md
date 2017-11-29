@@ -5,7 +5,7 @@
 2. [Why would I want pixelserv-tls](FAQ#2-why-would-i-want-pixelserv-tls)
 3. [What is Root CA certificate and what are the other certificates?](FAQ#3-what-is-root-ca-certificate-and-what-are-the-other-certificates)
 4. [Does pixelserv-tls exposure to MITM attacks?](FAQ#4-does-pixelserv-tls-exposure-to-mitm-attacks)
-5. [What is about the v2 naming scheme change in versions?](FAQ#5-what-is-in-the-v2-naming-scheme-change-in-versions)
+5. [What is about the v2 naming scheme change in versions?](FAQ#5-what-is-about-the-v2-naming-scheme-change-in-versions)
 
 **Running pixelserv-tls**
 
