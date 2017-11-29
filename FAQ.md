@@ -1,21 +1,23 @@
-General
-[1. What is pixelserv-tls?](FAQ/_edit#1-what-is-pixelserv-tls)
-[2. Why would I want pixelserv-tls
-[3. What is Root CA certificate and what are the other certificates?
-[4. Does pixelserv-tls exposure to MITM attacks?
-[5. What is in the naming scheme change in versions starting with v2 release?
+### Table of Contents
+**General**
 
-Running pixelserv-tls
+1. [What is pixelserv-tls?](FAQ#1-what-is-pixelserv-tls)
+2. [Why would I want pixelserv-tls](FAQ#2-why-would-i-want-pixelserv-tls)
+3. [What is Root CA certificate and what are the other certificates?](FAQ#3-what-is-root-ca-certificate-and-what-are-the-other-certificates)
+4. [Does pixelserv-tls exposure to MITM attacks?](FAQ#4-does-pixelserv-tls-exposure-to-mitm-attacks)
+5. [What is in the naming scheme change in versions starting with v2 release?](FAQ#5-what-is-in-the-naming-scheme-change-in-versions-starting-with-v2-release)
 
-[6. When will the CA and other certificates expire?
-[7. Can I use an intermediate CA certificate as the CA certificate in pixelserv-tls?
-[8. How do I capture access log to file?
+**Running pixelserv-tls**
 
-servstats page
+6. [When will the CA and other certificates expire?](FAQ#6-when-will-the-ca-and-other-certificates-expire)
+7. [Can I use an intermediate CA certificate as the CA certificate in pixelserv-tls?](FAQ#7-can-i-use-an-intermediate-ca-certificate-as-the-ca-certificate-in-pixelserv-tls)
+8. [How do I capture access log to file?](FAQ#8-how-do-i-capture-access-log-to-file)
 
-[9. What is the servstats page?
-[10. Why is my 'rmx' greater a few hundred kilobytes?
-[11. Why is my 'tav' 0ms?
+**servstats page**
+
+9. [What is the servstats page?](FAQ#9-what-is-the-servstats-page)
+10. [Why is my 'rmx' greater a few hundred kilobytes?](FAQ#10-why-is-my-rmx-greater-a-few-hundred-kilobytes)
+11. [Why is my 'tav' 0ms?](FAQ#11-why-is-my-tav-0ms)
 
 ## General
 #### 1. What is pixelserv-tls?
