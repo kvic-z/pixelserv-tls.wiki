@@ -1,4 +1,4 @@
-### Prepare your Root CA cert
+## Prepare your Root CA cert
 
 _pixelserv-tls_ requires a CA cert to serve requests over HTTPS. Assume OpenSSL already installed in your systems. Execute the following statements in shell:
 
@@ -8,7 +8,7 @@ _pixelserv-tls_ requires a CA cert to serve requests over HTTPS. Assume OpenSSL 
 
 This creates a 1024-bit CA cert in `/opt/var/cache/pixelserv`.
 
-### Import ca.crt into Clients
+## Import ca.crt into Clients
 
 Importing `ca.cert` on clients is not mandatory but recommended. Clients without `ca.crt` will continue to interact gracefully with pixelserv-tls.
 
