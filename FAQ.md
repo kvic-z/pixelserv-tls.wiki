@@ -81,7 +81,7 @@ You can specify `-l 4` (or above) to start pixelserv-tls. URL access will be log
 
 Ensure that you have a robust syslog running. The access log is chatty and could well swamp your typical home router's syslog. If you are running pixelserv-tls on a full-blown Linux system, you are fine and can further filter pixelserv-tls log to its own log files.
 
-For home routers supporting Entware-ng, you can consider replace your stock syslog with syslog-ng. You can find some pointes on this [blog](https://kazoo.ga/migrate-to-syslog-ng-3-8/). 
+For home routers supporting Entware-ng, you can consider replace your stock syslog with syslog-ng. You can find some pointers on this [blog](https://kazoo.ga/migrate-to-syslog-ng-3-8/). 
 
 ## Servstats Page
 
