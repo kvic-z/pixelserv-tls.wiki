@@ -55,9 +55,9 @@ Last but not least, you should be very cautious about being asked to import a se
 
 #### 5. What is about the v2 naming scheme change in versions?
 
-To clean up the clutter, v2 reverts back to the traditional MAJOR.MINOR.MICRO naming scheme. The first version number for v2 release is v2.0.0. Previous versions (v35.HZ15.Kc to v35.HZ12.Kk) from the past two years were considered pixelserv-tls v1.x.
+To clean up the clutter, v2 reverts back to the traditional MAJOR.MINOR.MICRO naming scheme. The first version number for v2 release is v2.0.0. Previous versions (v35.HZ12.Kc to v35.HZ12.Kk) from the past two years were considered pixelserv-tls v1.x.
 
-To retain the spirit of alphabet soup that pixelserv-tls started with, Km, Kn, Ko...etc will continue their life as code name for development. For example, the next development will be "Km" (circa Nov 2017) whose primary focus will be further efficiency in HTTPS.
+To retain the spirit of alphabet soup that pixelserv-tls started with, Km, Kn, Ko...etc will continue their life as code name for development. For example, the next development will be "Km" (circa Nov 2017) in which primary focus will be further efficiency in HTTPS.
 
 ## Running pixelserv-tls
 
