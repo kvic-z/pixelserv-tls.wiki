@@ -67,6 +67,10 @@ If you follow the [instructions](https://github.com/kvic-z/pixelserv-tls/wiki/Cr
 
 Feel free to purge the automatically generated certificates in [CERT_PATH](https://github.com/kvic-z/pixelserv-tls/wiki/Command-Line-Options) from time to time though of no merits. They will be generated on-demand when you visit the adv server of the deleted certificates.
 
+**WARNING**
+
+You may want to backup `ca.crt` and `ca.key` to another PC or directory. This will save you lots of hassle on re-importing a new CA certificate into client devices if you lose the the original CA certificate in CERT_PATH.
+
 #### 7. Can I use an intermediate CA certificate as the CA certificate in pixelserv-tls?
 
 Yes. You can 👍 
