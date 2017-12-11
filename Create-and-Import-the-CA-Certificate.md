@@ -10,7 +10,7 @@ This creates a 1024-bit CA cert in `/opt/var/cache/pixelserv`.
 
 **WARNING**
 
-You may want to backup `ca.crt` and `ca.key` to another PC or directory. This will save you lots of hassle on re-importing a new CA certificate into client devices if you lose the the original CA certificate in `/opt/var/cache/pixelserv`.
+You may want to backup `ca.crt` and `ca.key` to another PC or directory. This will save you lots of hassle on re-importing a new CA certificate into client devices if the original CA certificate in `/opt/var/cache/pixelserv` is lost or damaged.
 
 ## Import ca.crt into Clients
 
