@@ -8,9 +8,13 @@ _pixelserv-tls_ requires a CA cert to serve requests over HTTPS. Assume OpenSSL 
 
 This creates a 1024-bit CA cert in `/opt/var/cache/pixelserv`.
 
+**WARNING**
+
+You may want to backup `ca.crt` and `ca.key` to another PC or directory. This will save you lots of hassle on re-importing a new CA certificate into client devices if you lose the the original CA certificate in `/opt/var/cache/pixelserv`.
+
 ## Import ca.crt into Clients
 
-Importing `ca.cert` on clients is not mandatory but recommended. Clients without `ca.crt` will continue to interact gracefully with pixelserv-tls.
+Importing `ca.crt` on clients is not mandatory but recommended. Clients without `ca.crt` will continue to interact gracefully with pixelserv-tls.
 
 #### iOS
 
