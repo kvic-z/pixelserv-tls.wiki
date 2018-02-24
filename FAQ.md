@@ -12,12 +12,13 @@
 6. [When will the CA and other certificates expire?](FAQ#6-when-will-the-ca-and-other-certificates-expire)
 7. [Can I use an intermediate CA certificate as the CA certificate in pixelserv-tls?](FAQ#7-can-i-use-an-intermediate-ca-certificate-as-the-ca-certificate-in-pixelserv-tls)
 8. [How do I capture access log to file?](FAQ#8-how-do-i-capture-access-log-to-file)
+9. [Why are there still white space left-over for advertisement]?
 
 **Servstats Page**
 
-9. [What is the servstats page?](FAQ#9-what-is-the-servstats-page)
-10. [Why is my 'rmx' a few hundred kilobytes?](FAQ#10-why-is-my-rmx-greater-a-few-hundred-kilobytes)
-11. [Why is my 'tav' 0ms?](FAQ#11-why-is-my-tav-0ms)
+10. [What is the servstats page?](FAQ#9-what-is-the-servstats-page)
+11. [Why is my 'rmx' a few hundred kilobytes?](FAQ#10-why-is-my-rmx-greater-a-few-hundred-kilobytes)
+12. [Why is my 'tav' 0ms?](FAQ#11-why-is-my-tav-0ms)
 
 ## General
 #### 1. What is pixelserv-tls?
@@ -87,19 +88,27 @@ Ensure that you have a robust syslog running. The access log is chatty and could
 
 For home routers supporting Entware-ng, you can consider replace your stock syslog with syslog-ng. You can find some pointers on this [blog](https://kazoo.ga/migrate-to-syslog-ng-3-8/). 
 
+#### 9. Why are there still blocks of white space left for advertisement?
+
+When people use an adblock add-on in browsers, the space used for advertisement is not in view. Using pixelserv-tls with a DNS-based adblocker (e.g. AB-Solutions), there is still white space left over for the eliminated advertisement.
+
+That's normal. It is because pixelserv-tls only substitutes one pixel or empty content in for whatever the original content was to be. There are no modifications to a page's HTML code that a browser add-on usually does. Some advertisements are embedded using DIV, TABLE or even IFRAME tags with fixed size to format the content around an expected advertisement to be received from major ad networks. For such advertisements, when that's subbed for only one pixel or empty content, you have that otherwise empty fixed space left over. A browser add-on cleans up the HTML formatting by removing redundant tags and fixed size specification so that the empty space is eliminated as well.
+
+For other advertisements which are more logically and perhaps advancedly embedded in a page, the white space will collapse into nothing as a result of receiving one pixel or empty content from pixelserv-tls.
+
 ## Servstats Page
 
-#### 9. What is the servstats page?
+#### 10. What is the servstats page?
 
 The servstats page displays statistical data about your adv and tracker URL requests e.g. total requests, failed HTTPS requests and etc. You can check out the [sample page](https://github.com/kvic-z/pixelserv-tls/wiki/pixelserv‑tls-servstats).
 
-#### 10. Why is my 'rmx' a few hundred kilobytes?
+#### 11. Why is my 'rmx' a few hundred kilobytes?
 
 'rmx' indicates the largest size in byte of URL requests e.g. HTTP GET and HTTP POST that ever hit pixelserv-tls. HTTP GET requests max out around 16KiB. High 'rmx' in hundreds of KiB indicates HTTP POST requests. Adv and tracker vendors use HTTP POST to send data collected about you back to their servers.
 
 You can refer to the above question on how to capture access log. HTTP POST contents are usually base64 encoded and thus require decode to be comprehensible.
 
-#### 11. Why is my 'tav' 0ms?
+#### 12. Why is my 'tav' 0ms?
 
 pixelserv-tls significantly increases its processing efficiency with v2 release. On a fast AMD64 system, requests usually finish in <1ms. Hence, they're registered as 0ms on the counter.
 
