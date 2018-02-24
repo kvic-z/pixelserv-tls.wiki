@@ -12,7 +12,7 @@
 6. [When will the CA and other certificates expire?](FAQ#6-when-will-the-ca-and-other-certificates-expire)
 7. [Can I use an intermediate CA certificate as the CA certificate in pixelserv-tls?](FAQ#7-can-i-use-an-intermediate-ca-certificate-as-the-ca-certificate-in-pixelserv-tls)
 8. [How do I capture access log to file?](FAQ#8-how-do-i-capture-access-log-to-file)
-9. [Why are there still white space left over for advertisements](FAQ#9-why-are-there-still-blocks-of-white-space-left-for-advertisement)?
+9. [Why are there still white space left over for advertisements](FAQ#9-why-are-there-still-white-space-left-over-for-advertisements)?
 
 **Servstats Page**
 
@@ -92,7 +92,7 @@ For home routers supporting Entware-ng, you can consider replace your stock sysl
 
 When people use an adblock add-on in browsers, the space used for advertisement is not in view. Using pixelserv-tls with a DNS-based adblocker (e.g. AB-Solutions), there is still white space left over for the eliminated advertisement.
 
-That's normal. It is because pixelserv-tls only substitutes one pixel or empty content in for whatever the original content was to be. There are no modifications to a page's HTML code that a browser add-on usually does. Some advertisements are embedded using DIV, TABLE or even IFRAME tags with fixed size to format the content around an expected advertisement to be received from major ad networks. For such advertisements, when that's subbed for only one pixel or empty content, you have that otherwise empty fixed space left over. A browser add-on cleans up the HTML formatting by removing redundant tags and fixed size specification so that the empty space is eliminated as well.
+That's normal. It is because pixelserv-tls only substitutes one pixel or empty content in for whatever the original content was to be. There are no modifications to a page's HTML code that a browser add-on usually does. Some advertisements are embedded using DIV, TABLE or even IFRAME tags with fixed size to format the content around an expected advertisement to be received from major ad networks. When they are subbed for only one pixel or empty content, you have that otherwise empty fixed space left over. A browser add-on cleans up the HTML formatting by removing those tags and fixed size specification so that the empty space is eliminated as well.
 
 For other advertisements which are more logically and perhaps advancedly embedded in a page, the white space will collapse into nothing as a result of receiving one pixel or empty content from pixelserv-tls.
 
