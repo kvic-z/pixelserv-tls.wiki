@@ -12,7 +12,7 @@
 6. [When will the CA and other certificates expire?](FAQ#6-when-will-the-ca-and-other-certificates-expire)
 7. [Can I use an intermediate CA certificate as the CA certificate in pixelserv-tls?](FAQ#7-can-i-use-an-intermediate-ca-certificate-as-the-ca-certificate-in-pixelserv-tls)
 8. [How do I capture access log to file?](FAQ#8-how-do-i-capture-access-log-to-file)
-9. [Why are there still white space left-over for advertisement]?
+9. [Why are there still white space left over for advertisements](/FAQ#9-why-are-there-still-blocks-of-white-space-left-for-advertisement)?
 
 **Servstats Page**
 
@@ -88,7 +88,7 @@ Ensure that you have a robust syslog running. The access log is chatty and could
 
 For home routers supporting Entware-ng, you can consider replace your stock syslog with syslog-ng. You can find some pointers on this [blog](https://kazoo.ga/migrate-to-syslog-ng-3-8/). 
 
-#### 9. Why are there still blocks of white space left for advertisement?
+#### 9. Why are there still white space left over for advertisements?
 
 When people use an adblock add-on in browsers, the space used for advertisement is not in view. Using pixelserv-tls with a DNS-based adblocker (e.g. AB-Solutions), there is still white space left over for the eliminated advertisement.
 
