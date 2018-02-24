@@ -12,7 +12,7 @@
 6. [When will the CA and other certificates expire?](FAQ#6-when-will-the-ca-and-other-certificates-expire)
 7. [Can I use an intermediate CA certificate as the CA certificate in pixelserv-tls?](FAQ#7-can-i-use-an-intermediate-ca-certificate-as-the-ca-certificate-in-pixelserv-tls)
 8. [How do I capture access log to file?](FAQ#8-how-do-i-capture-access-log-to-file)
-9. [Why are there still white space left over for advertisements](FAQ#9-why-are-there-still-white-space-left-over-for-advertisements)?
+9. [Why is there still white space left over for advertisements](FAQ#9-why-is-there-still-white-space-left-over-for-advertisements)?
 
 **Servstats Page**
 
@@ -88,9 +88,9 @@ Ensure that you have a robust syslog running. The access log is chatty and could
 
 For home routers supporting Entware-ng, you can consider replace your stock syslog with syslog-ng. You can find some pointers on this [blog](https://kazoo.ga/migrate-to-syslog-ng-3-8/). 
 
-#### 9. Why are there still white space left over for advertisements?
+#### 9. Why is there still white space left over for advertisements?
 
-When people use an adblock add-on in browsers, the space used for advertisement is not in view. Using pixelserv-tls with a DNS-based adblocker (e.g. AB-Solutions), there is still white space left over for the eliminated advertisement.
+When people use an adblock add-on in browsers, the space used for advertisement is not in view. Using pixelserv-tls with a DNS-based adblocker (e.g. AB-Solution), there is still white space left over for the eliminated advertisement.
 
 That's normal. It is because pixelserv-tls only substitutes one pixel or empty content in for whatever the original content was to be. There are no modifications to a page's HTML code that a browser add-on usually does. Some advertisements are embedded using DIV, TABLE or even IFRAME tags with fixed size to format the content around an expected advertisement to be received from major ad networks. When they are subbed for only one pixel or empty content, you have that otherwise empty fixed space left over. A browser add-on cleans up the HTML formatting by removing those tags and fixed size specification so that the empty space is eliminated as well.
 
