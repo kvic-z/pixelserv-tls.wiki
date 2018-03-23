@@ -10,3 +10,4 @@
 
 #### HOW-TOs
 * [Figure out domain(s) to whitelist on a broken website](/kvic-z/pixelserv-tls/wiki/HOW-TO:-Figure-out-domain(s)-to-whitelist-on-a-broken-website)
+* [[ASUSWRT] Use Pixelserv CA to issue a certificate for WebGUI](/kvic-z/pixelserv-tls/wiki/%5BASUSWRT%5D-Use-Pixelserv-CA-to-issue-a-certificate-for-WebGUI)
