@@ -2,11 +2,21 @@
 
 _pixelserv-tls_ requires a CA cert to serve requests over HTTPS. Assume OpenSSL already installed in your system. Issue the following commands:
 
+### Standard Linux systems
+* `sudo mkdir -p /var/cache/pixelserv`
+* `cd /var/cache/pixelserv`
+* `sudo openssl genrsa -out ca.key 1024`
+* `sudo openssl req -key ca.key -new -x509 -days 3650 -sha256 -extensions v3_ca -out ca.crt -subj "/CN=Pixelserv CA"`
+* `sudo chown -R nobody /var/cache/pixelserv`
+
+### Entware
+* `mkdir -p /opt/var/cache/pixelserv`
 * `cd /opt/var/cache/pixelserv`
 * `openssl genrsa -out ca.key 1024`
 * `openssl req -key ca.key -new -x509 -days 3650 -sha256 -extensions v3_ca -out ca.crt -subj "/CN=Pixelserv CA"`
+* `chown -R nobody /var/cache/pixelserv`
 
-This creates a CA cert with 1024-bit key strength valid for ten years. Let's call it your Pixelserv CA cert, unique to and solely owned by you. Only you know and possess the private key as stored in `ca.key`.
+This creates a CA cert with 1024-bit key strength valid for ten years. Let's call it your Pixelserv CA cert, unique to and solely owned by you. Only you possess the private key as stored in `ca.key`.
 
 **CAUTION**
 
