@@ -6,7 +6,7 @@ _pixelserv-tls_ requires a CA cert to serve requests over HTTPS. Assume OpenSSL 
 * `openssl genrsa -out ca.key 1024`
 * `openssl req -key ca.key -new -x509 -days 3650 -sha256 -extensions v3_ca -out ca.crt -subj "/CN=Pixelserv CA"`
 
-This creates a 1024-bit CA cert valid for ten years. This will be your Pixelserv CA cert, unique to and solely owned by you. Only you know and possess the private key as in `ca.key`.
+This creates a CA cert with 1024-bit key strength valid for ten years. Let's call it your Pixelserv CA cert, unique to and solely owned by you. Only you know and possess the private key as stored in `ca.key`.
 
 **CAUTION**
 
@@ -18,7 +18,7 @@ Importing your CA cert on clients is not mandatory but recommended. Your Pixelse
 
 ### iOS/Android
 
-The follow procedure will import your CA cert and trust it system wide.
+The following procedure will import your CA cert and trust it system wide.
 
 * Open Safari/Chrome. Visit `http://pixelserv ip/ca.crt`. 
 * Follow the prompt to finish the installation.
@@ -42,7 +42,7 @@ Firefox manages its own root CA certificates. The import procedure is same on al
 
 ### macOS: Safari/Chrome
 
-The follow procedure will import your CA cert and trust it system wide.
+The following procedure will import your CA cert and trust it system wide.
 
 1. Open Safari/Chrome. Visit `http://pixelserv ip/ca.crt`. 
 2. Find the downloaded file, `ca.crt`.
