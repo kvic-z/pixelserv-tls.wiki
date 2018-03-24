@@ -1,182 +1,209 @@
 <pre>
-yipst@vian:~/pixelserv-tls$ cat man.txt
-PIXELSERV-TLS(1)                     General Commands Manual                     PIXELSERV-TLS(1)
+PIXELSERV-TLS(1)            General Commands Manual           PIXELSERV-TLS(1)
 
 
 
 NAME
-       pixelserv-tls - a tiny bespoke HTTP/1.1 server for adblock and accelerating web browsing.
+       pixelserv-tls - a tiny bespoke HTTP/1.1 server for adblock and acceler-
+       ating web browsing.
 
 SYNOPSIS
-       pixelserv-tls  [ip_addr  |  hostname] [-2] [-A PORT] [-B [CERT_FILE]] [-c CERT_CACHE_SIZE]
-       [-f] [-k HTTPS_PORT] [-l] [-l LEVEL] [-n IFACE] [-o  SELECT_TIMEOUT]  [-O  KEEPALIVE_TIME]
-       [-p  HTTP_PORT] [-R] [-s STATS_HTML_URL] [-t STATS_TXT_URL] [-T MAX_THREADS] [-u USER] [-z
+       pixelserv-tls [ip_addr | hostname] [-2] [-A PORT] [-B [CERT_FILE]]  [-c
+       CERT_CACHE_SIZE]  [-f]  [-k  HTTPS_PORT] [-l] [-l LEVEL] [-n IFACE] [-o
+       SELECT_TIMEOUT]   [-O   KEEPALIVE_TIME]   [-p   HTTP_PORT]   [-R]   [-s
+       STATS_HTML_URL]  [-t  STATS_TXT_URL]  [-T  MAX_THREADS]  [-u  USER] [-z
        CERT_PATH]
 
 
 DESCRIPTION
-       pixelserv-tls is a tiny bespoke HTTP/1.1 webserver with HTTPS and SNI support.  It acts on
-       behalf  of  hundreds  of  thousands of advert/tracker servers and responds to all requests
-       with nothing to speeds up web browsing.
+       pixelserv-tls is a tiny bespoke HTTP/1.1 webserver with HTTPS  and  SNI
+       support.   It acts on behalf of hundreds of thousands of advert/tracker
+       servers and responds to all requests with  nothing  to  speeds  up  web
+       browsing.
 
-       pixelserv-tls supports TLSv1.0 and TLSv1.2 and thus could operate with  a  wide  range  of
-       browsers and client devices.  Server certificates for any given advert/tracker domains are
-       generated automatically on first use and saved to disk.
+       pixelserv-tls  supports TLSv1.0 and TLSv1.2 and thus could operate with
+       a wide range of browsers and client devices.  Server  certificates  for
+       any  given  advert/tracker domains are generated automatically on first
+       use and saved to disk.
 
-       pixelserv-tls can log access and HTTP/1.1 POST contents to syslog.  So it is also a useful
-       tool  to  inspect and expose 'wrongly blocked' domains as well as 'rogue' domains invading
-       user privacy.
+       pixelserv-tls can log access and HTTP/1.1 POST contents to syslog.   So
+       it  is  also  a  useful  tool  to  inspect and expose 'wrongly blocked'
+       domains as well as 'rogue' domains invading user privacy.
 
 
 OPTIONS
        ip_addr, hostname
-              Specify an IP address pixelserv-tls shall listen on. Hostname can be used in  place
-              of  IP  address.  If omitted and no '-n IFACE' specified, pixelserv-tls will listen
-              on 0.0.0.0.
+              Specify an IP address pixelserv-tls shall  listen  on.  Hostname
+              can  be  used  in  place  of  IP address.  If omitted and no '-n
+              IFACE' specified, pixelserv-tls will listen on 0.0.0.0.
 
-       -2     Disable HTTP 204 response to '/generate_204' requests.  In the  event  that  Chrome
-              detects network issues that might be caused by a captive portal, Chrome will make a
-              cookieless request to http://www.gstatic.com/generate_204 and  check  the  response
-              code.  If that request is redirected, Chrome will open the redirect target in a new
-              tab on the assumption that it's a login page.
+       -2     Disable HTTP 204 response to '/generate_204' requests.   In  the
+              event that Chrome detects network issues that might be caused by
+              a captive portal, Chrome  will  make  a  cookieless  request  to
+              http://www.gstatic.com/generate_204 and check the response code.
+              If that request is redirected, Chrome  will  open  the  redirect
+              target in a new tab on the assumption that it's a login page.
 
        -A PORT
-              Specify a port where administrative URIs will be accepted and processed. If  speci-
-              fied,  URIs  '/servstats',  '/servstats.txt',  '/log=LEVEL' (but not '/ca.crt') are
-              only allowed on this port and over HTTPS. Default is none.
+              Specify  a  port  where administrative URIs will be accepted and
+              processed. If specified,  URIs  '/servstats',  '/servstats.txt',
+              '/log=LEVEL'  (but  not '/ca.crt') are only allowed on this port
+              and over HTTPS. Default is none.
 
-              When not specified, these URIs are allowed on any ports and work over both HTTP and
-              HTTPS.  An  admin port facilitates firewall rules to impose better control over who
-              could access these URIs.
+              When not specified, these URIs are allowed on any ports and work
+              over  both  HTTP  and  HTTPS. An admin port facilitates firewall
+              rules to impose better control over who could access these URIs.
 
        -B [CERT_FILE]
-              Conduct crypto and disk benchmark. If optional CERT_FILE is provided, it is  looked
-              up in CERT_PATH and used instead.
+              Conduct crypto and disk benchmark. If optional CERT_FILE is pro-
+              vided, it is looked up in CERT_PATH and used instead.
 
-              The benchmark repeats the process of generating certficate to disk and loading cer-
-              tificate from disk. The same time sensitive routines from normal operation are  re-
-              used  and measured to provide an estimate of performance. The result is mainly good
-              for comparing CPU power. Disk access is a little portion of the total time.
+              The  benchmark  repeats  the process of generating certficate to
+              disk and loading certificate from disk. The same time  sensitive
+              routines  from normal operation are re-used and measured to pro-
+              vide an estimate of performance. The result is mainly  good  for
+              comparing  CPU  power.  Disk  access  is a little portion of the
+              total time.
 
-              When a new client connects, a certificate lookup is performed  in  cache  and  then
-              CERT_PATH.  If  not found in both, the certificate will be generated asychronously.
-              The generation is time expensive but considered a rare event. If not in  cache  but
-              on  disk,  the  certificate is loaded into cache. The loading is less expensive but
-              yet consist a sizeable portion of total overhead before  the  client  can  actually
-              send its requests.
+              When a new client connects, a certificate lookup is performed in
+              cache  and then CERT_PATH. If not found in both, the certificate
+              will be generated asychronously. The generation is  time  expen-
+              sive  but  considered a rare event. If not in cache but on disk,
+              the certificate is loaded into cache. The loading is less expen-
+              sive but yet consist a sizeable portion of total overhead before
+              the client can actually send its requests.
 
-              With  SSL  cache  and  session resumption in v2.1.0, load certificates from disk is
-              also considered rare events.
+              With SSL cache and session resumption in v2.1.0,  load  certifi-
+              cates from disk is also considered rare events.
 
        -c CERT_CACHE_SIZE
-              Specify the maximum number of certificates to be cached in memory. More cache  cer-
-              tificates imply higher maximum RAM usage. If omitted, default is 100.
+              Specify  the maximum number of certificates to be cached in mem-
+              ory. More cache certificates imply higher maximum RAM usage.  If
+              omitted, default is 100.
 
        -f     Stay in foreground. Do not daemonize the process.
 
        -k HTTPS_PORT
-              Specify a port pixelserv-tls shall accept HTTPS connections. This option can be set
-              multiple times to specify more than one port.  If omitted, default is 443.
+              Specify  a  port  pixelserv-tls  shall accept HTTPS connections.
+              This option can be set multiple times to specify more  than  one
+              port.  If omitted, default is 443.
 
        -l     For backward compatibility. Equivalent to '-l 4'.
 
        -l LEVEL
-              Set log level. Messages will be output to syslog. pixelserv-tls has  six  tiers  of
-              logging with increasing verbosity. 0 - critical 1 -error 2 - warning 3 - notice 4 -
-              info 5 debug. To log request URLs and POST contents, set level to 4 or  higher.  If
-              omitted, default is set to 1.
+              Set  log level. Messages will be output to syslog. pixelserv-tls
+              has six tiers of logging with increasing verbosity. 0 - critical
+              1 -error 2 - warning 3 - notice 4 - info 5 debug. To log request
+              URLs and POST contents, set level to 4 or  higher.  If  omitted,
+              default is set to 1.
 
        -n IFACE
-              The  network  interface pixelserv-tls shall listen on. If omitted and no ip_addr or
-              hostname specified, pixelserv-tls will listen on all interfaces.
+              The  network interface pixelserv-tls shall listen on. If omitted
+              and no ip_addr or hostname specified, pixelserv-tls will  listen
+              on all interfaces.
 
        -o SELECT_TIMEOUT
-              Specify the amount of time in seconds select() and recv()  syscalls  used  in  pix-
-              elserv-tls shall wait for data. After SELECT_TIMEOUT seconds and still no data from
-              network, these syscalls will return. Default is 1 second.
+              Specify  the  amount  of  time  in  seconds  select() and recv()
+              syscalls used  in  pixelserv-tls  shall  wait  for  data.  After
+              SELECT_TIMEOUT  seconds  and  still  no data from network, these
+              syscalls will return. Default is 1 second.
 
        -O KEEPALIVE_TIME
-              Set the minimum amount of time in seconds that  a  HTTP/1.1  persistent  connection
-              shall  be  kept  alive.  The connection will be closed if client side shuts down or
-              this amount of time expires without receiving any request.
+              Set the minimum amount of time in seconds that a  HTTP/1.1  per-
+              sistent  connection  shall be kept alive. The connection will be
+              closed if client side shuts down or this amount of time  expires
+              without receiving any request.
 
        -p HTTP_PORT
-              Specify a port pixelserv-tls shall accept HTTP connections. This option can be  set
-              multiple times to specify more than one port.  If omitted, default is 80.
+              Specify a port pixelserv-tls shall accept HTTP connections. This
+              option can be set multiple times to specify more than one  port.
+              If omitted, default is 80.
 
-       -R     Disable redirection to encoded path in tracker URLs if specified.
+       -R     Disable  redirection  to  encoded path in tracker URLs if speci-
+              fied.
 
        -s STATS_HTML_URL
-              Customize the path where pixelserv-tls shall respond with the HTML verson of server
-              statistics page. If omitted, default is '/servstats'.
+              Customize the path where pixelserv-tls shall  respond  with  the
+              HTML  verson  of  server statistics page. If omitted, default is
+              '/servstats'.
 
        -t STATS_TXT_URL
-              Customize the path where pixelserv-tls shall respond with the plain text verson  of
-              server statistics page. If omitted, default is '/servstats.txt'.
+              Customize the path where pixelserv-tls shall  respond  with  the
+              plain text verson of server statistics page. If omitted, default
+              is '/servstats.txt'.
 
        -T MAX_THREADS
-              Set the limit on maximum number of concurrent threads. pixelserv-tls currently han-
-              dles one HTTP/1.1 persistent connection in each thread.  This  limit  will  prevent
-              overloading  the  system  if  pixelserv-tls happens to be serving many clients.  If
-              omitted, default is 1200. Default is more than enough for all SOHO environemnts.
+              Set the limit on maximum  number  of  concurrent  threads.  pix-
+              elserv-tls  currently handles one HTTP/1.1 persistent connection
+              in each thread. This limit will prevent overloading  the  system
+              if  pixelserv-tls  happens to be serving many clients.  If omit-
+              ted, default is 1200. Default is more than enough for  all  SOHO
+              environemnts.
 
        -u USER
-              Set the user account pixelserv-tls  shall  use  after  dropping  root.  Default  is
-              'nobody'.
+              Set  the  user  account  pixelserv-tls  shall use after dropping
+              root. Default is 'nobody'.
 
        -z CERT_PATH
-              Specify  the  directory  where  the  CA  certificate  (ca.crt)  and its private key
-              (ca.key) are loaded on startup. Certificates that are automatically  generated  are
-              also   saved   to   CERT_PATH.   If   omitted,  default  is  '/var/cache/pixelserv'
-              ('/opt/var/cache/pixelserv' on Entware).
+              Specify the directory where the CA certificate (ca.crt) and  its
+              private  key  (ca.key)  are loaded on startup. Certificates that
+              are automatically generated are  also  saved  to  CERT_PATH.  If
+              omitted, default is '/var/cache/pixelserv' ('/opt/var/cache/pix-
+              elserv' on Entware).
 
-              'nobody' or 'USER' if '-u  USER'  is  set  should  have  read/write  permission  to
-              CERT_PATH.
+              'nobody' or 'USER' if '-u USER' is set  should  have  read/write
+              permission to CERT_PATH.
 
 
 SERVSTATS COUNTERS
-       Servstats  counters  measure various aspect of pixelserv-tls operations. Most counters are
-       self-explanatory on the servstats page, accessible through URI '/servstats'.  More  subtle
-       counters are described below.
+       Servstats  counters measure various aspect of pixelserv-tls operations.
+       Most counters are self-explanatory on the  servstats  page,  accessible
+       through URI '/servstats'. More subtle counters are described below.
 
 
    Service Threads
-       A  service thread is responsible for one HTTP/1.1 persistent connection. Both a client and
-       the server have to keep it alive. If a client is idle without sending any requests  within
-       KEEPALIVE_TIME  seconds,  the server will close the connection and end the service thread.
-       If a client decides to close a connection, the server will end the service thread.
+       A service thread is responsible for one HTTP/1.1 persistent connection.
+       Both a client and the server have to keep it alive. If a client is idle
+       without  sending any requests within KEEPALIVE_TIME seconds, the server
+       will close the connection and end  the  service  thread.  If  a  client
+       decides to close a connection, the server will end the service thread.
 
-       kcc    This is the number of service threads currently active. In other words,  number  of
-              active connections. On a busy instance, this counter could be in tens or close to a
-              hundred. The longer the KEEPALIVE_TIME the higher this counter would usually appear
-              to be.
+       kcc    This is the number of service threads currently active. In other
+              words, number of active connections. On a  busy  instance,  this
+              counter  could  be in tens or close to a hundred. The longer the
+              KEEPALIVE_TIME the higher this counter would usually  appear  to
+              be.
 
        kmx    This registers the largest kcc ever hit.
 
-       kvg    Some service threads will process more requests than others. The number of requests
-              processed in a thread is completely decided by clients. This counter calculates the
-              average  number  of requests done in one service thread. It's an exponential moving
+       kvg    Some service threads will process more requests than others. The
+              number of requests processed in a thread is  completely  decided
+              by  clients.  This  counter  calculates  the  average  number of
+              requests done in one service thread. It's an exponential  moving
               average.
 
-       krq    This counter registers the largest number of requests ever processed by one service
-              thread.
+       krq    This  counter registers the largest number of requests ever pro-
+              cessed by one service thread.
 
 
 AUTHOR
-       This manpage is authored by kvic (aka kvic-z on GitHub) https://kazoo.ga/pixelserv-tls/
+       This  manpage  is   authored   by   kvic   (aka   kvic-z   on   GitHub)
+       https://kazoo.ga/pixelserv-tls/
 
 
 HISTORY
-       pixelserv  first appeared on Internet around 2003. About 30 lines of code written in PERL,
-       it is a minimal webserver that serves a one-pixel GIF over HTTP. mstombs took the idea and
-       rewrote  in C for lightweight and speed starting from 2009. HunterZ developed further from
-       2013 onwards and completed HTTP functionality.
+       pixelserv  first  appeared  on  Internet around 2003. About 30 lines of
+       code written in PERL, it is a minimal webserver that serves a one-pixel
+       GIF  over  HTTP. mstombs took the idea and rewrote in C for lightweight
+       and speed starting from  2009.  HunterZ  developed  further  from  2013
+       onwards and completed HTTP functionality.
 
-       Since 2015, kvic added support for HTTPS, SNI, multi-threading, automatic certificate gen-
-       eration,  access  logging,  HTTP/1.1 persistent connections, TLS session cache and resump-
-       tion, build with GNU Autotools and etc. pixelserv was renamed to pixelserv-tls to  signify
-       HTTPS  functionality,  and has since undergone extensive optimization for speed and light-
-       weight.
+       Since  2015,  kvic added support for HTTPS, SNI, multi-threading, auto-
+       matic certificate generation, access logging, HTTP/1.1 persistent  con-
+       nections,  TLS  session  cache and resumption, build with GNU Autotools
+       and etc. pixelserv was renamed to pixelserv-tls to signify HTTPS  func-
+       tionality, and has since undergone extensive optimization for speed and
+       lightweight.
 
 
 COPYRIGHT
@@ -184,13 +211,15 @@ COPYRIGHT
        Copyright (C) 2013-2015 HunterZ on GitHub
        Copyright (C) 2009-2013 mstombs on GitHub
 
-       This is free software; see the source for copying conditions.  There is NO warranty;   not
-       even  for  MERCHANTABILITY  or FITNESS FOR A PARTICULAR PURPOSE.
+       This is free software; see the source for copying conditions.  There is
+       NO warranty;  not  even  for  MERCHANTABILITY  or FITNESS FOR A PARTIC-
+       ULAR PURPOSE.
 
 
 BUGS
    Reporting Bugs
-       Please submit a ticket at https://github.com/kvic-z/pixelserv-tls/issues
+       Please  submit   a   ticket   at   https://github.com/kvic-z/pixelserv-
+       tls/issues
 
    Known Bugs
        None at the moment
@@ -198,5 +227,5 @@ BUGS
 
 
 
-                                                                                 PIXELSERV-TLS(1)
+                                                              PIXELSERV-TLS(1)
 </pre>
