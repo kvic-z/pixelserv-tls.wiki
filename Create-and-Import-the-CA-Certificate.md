@@ -81,10 +81,6 @@ Restart browser to take effect.
 
 If the above steps do not work for you, please follow this [Windows guide](https://support.comodo.com/index.php?/comodo/Knowledgebase/Article/View/636/17/) to use MMC for import.
 
-### ChromeOS
+### Others
 
-You may follow this [guide](https://support.securly.com/hc/en-us/articles/206081828-How-to-manually-install-the-Securly-SSL-certificate-in-Chrome).
-
-### Linux
-
-You may follow this [guide](https://askubuntu.com/a/94861).
+You may follow this [guide](https://support.securly.com/hc/en-us/articles/206081828-How-to-manually-install-the-Securly-SSL-certificate-in-Chrome) for ChromeOS, and this [one](https://askubuntu.com/a/94861) for Linux in general.
