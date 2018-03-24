@@ -16,9 +16,11 @@ You may want to backup `ca.crt` and `ca.key`. This will save you from generating
 
 Importing your CA cert on clients is not mandatory but recommended. Your Pixelserv CA cert is available through URL `http://pixelserv ip/ca.crt`.
 
-### iOS and Android
+### iOS/Android
 
-* Open your browser and visit `http://pixelserv ip/ca.crt`. 
+The follow procedure will import your CA cert and trust it system wide.
+
+* Open Safari/Chrome. Visit `http://pixelserv ip/ca.crt`. 
 * Follow the prompt to finish the installation.
 
 **CAUTION**
@@ -30,27 +32,49 @@ Since iOS 10.3, a user-installed CA cert requires enabling trust explicitly.
 
 This tip is provided by @jrmwvu04 on snbforums.
 
-### MacOS
+### Firefox
+
+Firefox manages its own root CA certificates. The import procedure is same on all platforms.
 
 1. Open your browser and visit `http://pixelserv ip/ca.crt`. 
-2. Go to your download directory and locate the file `ca.crt`.
-3. Double click on `ca.crt' to start Keychain import wizard.
-4. Select keychain "system" and click "Add". Follow the prompt to finish the installation.
-5. Open Keychain Access and go to select keychain "System".
+2. Select "Trust this CA to identify websites" on the screen pop-up.
+3. Click "Ok"
+
+### macOS: Safari/Chrome
+
+The follow procedure will import your CA cert and trust it system wide.
+
+1. Open Safari/Chrome. Visit `http://pixelserv ip/ca.crt`. 
+2. Find the downloaded file, `ca.crt`.
+3. Double click on `ca.crt' to start Keychain's import wizard.
+4. Select keychain "system" and click "Add".
+5. Open Keychain Access and select keychain "System".
 6. Locate "Pixelserv CA" and double click to the CA cert.
-7. Expand "Trust" and select "Always Trust" for "When using this certificate:"
-8. Close the window and follow the prompt to finish setting update. 
+7. Expand "Trust" and select "Always Trust" for "When using this certificate"
+8. Close the window to finish setting update. 
 
-### Windows
+Restart your browser to take effect.
 
-Chrome/IE/Edge uses CA certificates from Windows system-wide repository. Follow this [Windows guide](https://support.comodo.com/index.php?/comodo/Knowledgebase/Article/View/636/17/) carefully to add ca.cert into the system-wide Root CAs.
+### Windows: Chrome/Edge/IE
 
-Firefox manages its own repository of CA certificates. Follow this [Firefox guide](https://wiki.wmtransfer.com/projects/webmoney/wiki/Installing_root_certificate_in_Mozilla_Firefox).
+The follow procedure will import your CA cert and trust it system wide.
+
+1. Open your browser. Visit `http://pixelserv ip/ca.crt`. 
+2. Find the downloaded file, `ca.crt`. 
+3. Double click on `ca.crt' to view the certificate.
+4. Click "Install Certificate.." and select "Local Machine".
+5. Click "Place all certificate in the following store" on next screen.
+6. Click "Browse..." and select "Trusted Root Certification Authorities".
+7. Click "Next" and then "Finish" on next screen.
+
+Restart browser to take effect.
+
+If the above steps do not work for you, please follow this [Windows guide](https://support.comodo.com/index.php?/comodo/Knowledgebase/Article/View/636/17/) to use MMC for import.
 
 ### ChromeOS
 
-Follow this [guide](https://support.securly.com/hc/en-us/articles/206081828-How-to-manually-install-the-Securly-SSL-certificate-in-Chrome).
+You may follow this [guide](https://support.securly.com/hc/en-us/articles/206081828-How-to-manually-install-the-Securly-SSL-certificate-in-Chrome).
 
-### Ubuntu Linux
+### Linux
 
-Perhaps apply to Debian too. Follow this [guide](https://askubuntu.com/a/94861).
+You may follow this [guide](https://askubuntu.com/a/94861).
