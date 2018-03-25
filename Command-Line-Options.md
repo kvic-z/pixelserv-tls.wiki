@@ -160,7 +160,7 @@ SUPPORTED URI/API
        Retrieve  the  servstats  page  in  HTML and plain text formats respec-
        tively.
 
-       Example: http://<your pixelserv ip>/servstats.txt
+       Example: http://your pixelserv ip/servstats.txt
 
        This will retrieve the servstats page in plain text.
 
