@@ -155,53 +155,73 @@ OPTIONS
               permission to CERT_PATH.
 
 
+SUPPORTED URI/API
+   /servstats /servstats.txt
+       Retrieve  the  servstats  page  in  HTML and plain text formats respec-
+       tively.
+
+       Example: http://<your pixelserv ip>/servstats.txt
+
+       This will retrieve the servstats page in plain text.
+
+   /ca.crt
+       Retrieve ca.crt file located in CERT_PATH. On  mobile  client  devices,
+       the OS will prompt you and guide you through the installation of the CA
+       cert.
+
+   /log=LEVEL
+       Change the log LEVEL without  restarting  pixelserv-tls.  LEVEL  is  an
+       integer  between  0 and 5 inclusive. The same definitions as in command
+       line option `-l LEVEL`. See above.
+
+
 SERVSTATS COUNTERS
-       Servstats  counters measure various aspect of pixelserv-tls operations.
-       Most counters are self-explanatory on the  servstats  page,  accessible
+       Servstats counters measure various aspect of pixelserv-tls  operations.
+       Most  counters  are  self-explanatory on the servstats page, accessible
        through URI '/servstats'. More subtle counters are described below.
 
 
    Service Threads
        A service thread is responsible for one HTTP/1.1 persistent connection.
        Both a client and the server have to keep it alive. If a client is idle
-       without  sending any requests within KEEPALIVE_TIME seconds, the server
-       will close the connection and end  the  service  thread.  If  a  client
+       without sending any requests within KEEPALIVE_TIME seconds, the  server
+       will  close  the  connection  and  end  the service thread. If a client
        decides to close a connection, the server will end the service thread.
 
        kcc    This is the number of service threads currently active. In other
-              words, number of active connections. On a  busy  instance,  this
-              counter  could  be in tens or close to a hundred. The longer the
-              KEEPALIVE_TIME the higher this counter would usually  appear  to
+              words,  number  of  active connections. On a busy instance, this
+              counter could be in tens or close to a hundred. The  longer  the
+              KEEPALIVE_TIME  the  higher this counter would usually appear to
               be.
 
        kmx    This registers the largest kcc ever hit.
 
        kvg    Some service threads will process more requests than others. The
-              number of requests processed in a thread is  completely  decided
-              by  clients.  This  counter  calculates  the  average  number of
-              requests done in one service thread. It's an exponential  moving
+              number  of  requests processed in a thread is completely decided
+              by clients.  This  counter  calculates  the  average  number  of
+              requests  done in one service thread. It's an exponential moving
               average.
 
-       krq    This  counter registers the largest number of requests ever pro-
+       krq    This counter registers the largest number of requests ever  pro-
               cessed by one service thread.
 
 
 AUTHOR
-       This  manpage  is   authored   by   kvic   (aka   kvic-z   on   GitHub)
+       This   manpage   is   authored   by   kvic   (aka   kvic-z  on  GitHub)
        https://kazoo.ga/pixelserv-tls/
 
 
 HISTORY
-       pixelserv  first  appeared  on  Internet around 2003. About 30 lines of
+       pixelserv first appeared on Internet around 2003.  About  30  lines  of
        code written in PERL, it is a minimal webserver that serves a one-pixel
-       GIF  over  HTTP. mstombs took the idea and rewrote in C for lightweight
-       and speed starting from  2009.  HunterZ  developed  further  from  2013
+       GIF over HTTP. mstombs took the idea and rewrote in C  for  lightweight
+       and  speed  starting  from  2009.  HunterZ  developed further from 2013
        onwards and completed HTTP functionality.
 
-       Since  2015,  kvic added support for HTTPS, SNI, multi-threading, auto-
-       matic certificate generation, access logging, HTTP/1.1 persistent  con-
-       nections,  TLS  session  cache and resumption, build with GNU Autotools
-       and etc. pixelserv was renamed to pixelserv-tls to signify HTTPS  func-
+       Since 2015, kvic added support for HTTPS, SNI,  multi-threading,  auto-
+       matic  certificate generation, access logging, HTTP/1.1 persistent con-
+       nections, TLS session cache and resumption, build  with  GNU  Autotools
+       and  etc. pixelserv was renamed to pixelserv-tls to signify HTTPS func-
        tionality, and has since undergone extensive optimization for speed and
        lightweight.
 
@@ -218,7 +238,7 @@ COPYRIGHT
 
 BUGS
    Reporting Bugs
-       Please  submit   a   ticket   at   https://github.com/kvic-z/pixelserv-
+       Please   submit   a   ticket   at  https://github.com/kvic-z/pixelserv-
        tls/issues
 
    Known Bugs
