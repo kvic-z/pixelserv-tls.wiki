@@ -160,7 +160,7 @@ SUPPORTED URI/API
        Retrieve  the  servstats  page  in  HTML and plain text formats respec-
        tively.
 
-       Example: http://your pixelserv ip/servstats.txt
+       Example: http://<your pixelserv ip>/servstats.txt
 
        This will retrieve the servstats page in plain text.
 
@@ -171,7 +171,7 @@ SUPPORTED URI/API
 
    /log=LEVEL
        Change the log LEVEL without  restarting  pixelserv-tls.  LEVEL  is  an
-       integer  between  0 and 5 inclusive. The same definitions as in command
+       integer  between  0  and 5 inclusive. The same definition as in command
        line option `-l LEVEL`. See above.
 
 
