@@ -24,13 +24,13 @@ You may want to backup `ca.crt` and `ca.key`. This will save you from generating
 
 ## Import Pixelserv CA on client devices
 
-Importing your CA cert on clients is not mandatory but recommended. Your Pixelserv CA cert is available through URL `http://pixelserv ip/ca.crt`.
+Importing your CA cert on clients is not mandatory but recommended. Your Pixelserv CA cert is available through URL `http://pixelserv ip/ca.crt`. Make sure you replace `pixelserv ip` with the actual IP address of pixelserv.
 
 ### iOS/Android
 
 The following procedure will import your CA cert and trust it system wide.
 
-* Open Safari/Chrome. Visit `http://pixelserv ip/ca.crt`. 
+* Open Safari/Chrome. Visit `http://pixelserv ip/ca.crt`. Make sure you replace `pixelserv ip` with the actual IP address of pixelserv.
 * Follow the prompt to finish the installation.
 
 **CAUTION**
@@ -46,7 +46,7 @@ This tip is provided by @jrmwvu04 on snbforums.
 
 Firefox manages its own root CA certificates. The import procedure is same on all platforms.
 
-1. Open your browser and visit `http://pixelserv ip/ca.crt`. 
+1. Open your browser and visit `http://pixelserv ip/ca.crt`. Make sure you replace `pixelserv ip` with the actual IP address of pixelserv.
 2. Select "Trust this CA to identify websites" on the screen pop-up.
 3. Click "Ok"
 
@@ -54,7 +54,7 @@ Firefox manages its own root CA certificates. The import procedure is same on al
 
 The following procedure will import your CA cert and trust it system wide.
 
-1. Open Safari/Chrome. Visit `http://pixelserv ip/ca.crt`. 
+1. Open Safari/Chrome. Visit `http://pixelserv ip/ca.crt`. Make sure you replace `pixelserv ip` with the actual IP address of pixelserv.
 2. Find the downloaded file, `ca.crt`.
 3. Double click on `ca.crt' to start Keychain's import wizard.
 4. Select keychain "system" and click "Add".
@@ -69,7 +69,7 @@ Restart your browser to take effect.
 
 The follow procedure will import your CA cert and trust it system wide.
 
-1. Open your browser. Visit `http://pixelserv ip/ca.crt`. 
+1. Open your browser. Visit `http://pixelserv ip/ca.crt`. Make sure you replace `pixelserv ip` with the actual IP address of pixelserv.
 2. Find the downloaded file, `ca.crt`. 
 3. Double click on `ca.crt' to view the certificate.
 4. Click "Install Certificate.." and select "Local Machine".
