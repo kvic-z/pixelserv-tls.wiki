@@ -10,7 +10,7 @@ Pi-Hole uses [lighttpd](https://www.lighttpd.net) to serve its Dashboard as well
 
 Luckily Pi-Hole only uses port 80 for HTTP. This implies that lighttpd (or nginx) will listen on port 80 while port 443 is free. Note that _pixelserv-tls_ will require both port 80 and 443 for optimal performance. It outperforms lighttpd and nginx for adblock purpose.
 
-# Your Options to Run pixelserv-tls alongside Pi-Hole
+# Your Options to Run pixelserv-tls
 
 ## Option 1
 
