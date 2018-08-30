@@ -6,7 +6,7 @@ Make _pixelserv-tls_ work for Pi-Hole is a question that has been asked multiple
 
 With Pi-Hole release 4.0, a new config variable, named `BLOCKINGMODE` has been added to Pi-Hole's FTLDNS, `/etc/pihole/pihole-FTL.conf`. First, you have to set this config variable to `IP-NODATA-AAAA`. This will enable all blocked domains only resolve to your "Pi-Hole IPv4" address - the address where Pi-Hole's Dashboard is accessed i.e. `http://<pi hole ip>/admin`.
 
-Pi-Hole uses [lighttpd](https://www.lighttpd.net) to serve its Dashboard as well as empty HTTP ads (when `BLOCKINGMODE` is `IP-NODATA-AAAA`). Users can switch to [nginx](https://nginx.org/en/) instead of lighttpd. Natively Pi-Hole does not provide a config to specify a IPv4 address that blocked domains will resolve to that is different from the "Pi-Hole IPv4" address. More on this later.
+Pi-Hole uses [lighttpd](https://www.lighttpd.net) to serve its Dashboard as well as empty HTTP ads (when `BLOCKINGMODE` is `IP-NODATA-AAAA`). Users can switch to use [nginx](https://nginx.org/en/) instead of lighttpd. Natively Pi-Hole does not provide a config to specify a IPv4 address that blocked domains will resolve to that is different from the "Pi-Hole IPv4" address. More on this later.
 
 Luckily Pi-Hole only uses port 80 for HTTP. This implies that lighttpd (or nginx) will listen on port 80 while port 443 is free. Note that _pixelserv-tls_ will require both port 80 and 443 for optimal performance. It outperforms lighttpd and nginx for adblock purpose.
 
