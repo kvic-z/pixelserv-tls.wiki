@@ -16,7 +16,7 @@ Recent Firefox (v59) does not trust any self-signed certs. The only way to get a
 
 ### config-webgui.sh
 
-To make life easier for less technology savvy users of ASUSWRT, a helper script is developed to automate the process. Simply re-run the script after firmware upgrade. Note that re-run only required if you perform factory resets. Below is the one-liner script:
+To make life easier for less technology savvy users of ASUSWRT, a helper script is developed to automate the process. Simply re-run the script after firmware upgrade. Note that re-running the script does not cause harm. If you see any cert error, feel free to run the script again. Below is the one-liner script:
 ```
 $ sh -c "$(wget -qO - https://kazoo.ga/pixelserv-tls/config-webgui.sh)"
 ```
