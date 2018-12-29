@@ -1,112 +1,104 @@
 <pre>
 PIXELSERV-TLS(1)            General Commands Manual           PIXELSERV-TLS(1)
 
-
-
 NAME
        pixelserv-tls - a tiny bespoke HTTP/1.1 server for adblock and acceler-
        ating web browsing.
 
 SYNOPSIS
        pixelserv-tls [ip_addr | hostname] [-2] [-A PORT] [-B [CERT_FILE]]  [-c
-       CERT_CACHE_SIZE]  [-f]  [-k  HTTPS_PORT] [-l] [-l LEVEL] [-n IFACE] [-o
-       SELECT_TIMEOUT]   [-O   KEEPALIVE_TIME]   [-p   HTTP_PORT]   [-R]   [-s
-       STATS_HTML_URL]  [-t  STATS_TXT_URL]  [-T  MAX_THREADS]  [-u  USER] [-z
-       CERT_PATH]
-
+       CERT_CACHE_SIZE]  [-f]  [-k  HTTPS_PORT] [-l] [-l LEVEL] [-n IFACE] [-O
+       KEEPALIVE_TIME]   [-p   HTTP_PORT]   [-R]   [-s   STATS_HTML_URL]   [-t
+       STATS_TXT_URL] [-T MAX_THREADS] [-u USER] [-z CERT_PATH]
 
 DESCRIPTION
-       pixelserv-tls is a tiny bespoke HTTP/1.1 webserver with HTTPS  and  SNI
-       support.   It acts on behalf of hundreds of thousands of advert/tracker
-       servers and responds to all requests with  nothing  to  speeds  up  web
-       browsing.
+       pixelserv-tls is a tiny bespoke webserver supporting HTTPS and SNI.  It
+       acts on behalf of hundreds of thousands of advert/tracker  servers  and
+       responds to all requests with nothing. It speeds up your browsing expe-
+       rience as well as eliminating page errors.
 
-       pixelserv-tls  supports TLSv1.0 and TLSv1.2 and thus could operate with
-       a wide range of browsers and client devices.  Server  certificates  for
-       any  given  advert/tracker domains are generated automatically on first
-       use and saved to disk.
+       pixelserv-tls supports TLS 1.0, TLS 1.2 and TLS 1.3 and accepts a  wide
+       range of browsers and client devices. It automatically generates server
+       certificate for blocked domains on their first visits and saved to disk
+       for reuse.
 
-       pixelserv-tls can log access and HTTP/1.1 POST contents to syslog.   So
-       it  is  also  a  useful  tool  to  inspect and expose 'wrongly blocked'
-       domains as well as 'rogue' domains invading user privacy.
-
+       pixelserv-tls  could  log tracker URLs and uploading attemps to syslog.
+       It is a useful tool for inspecting wrongly blocked domains  that  cause
+       page trouble and exposing privacy breaches by rogue websites.
 
 OPTIONS
        ip_addr, hostname
-              Specify an IP address pixelserv-tls shall  listen  on.  Hostname
-              can  be  used  in  place  of  IP address.  If omitted and no '-n
+              Specify  an  IP  address pixelserv-tls shall listen on. Hostname
+              can be used in place of IP  address.   If  omitted  and  no  '-n
               IFACE' specified, pixelserv-tls will listen on 0.0.0.0.
 
-       -2     Disable HTTP 204 response to '/generate_204' requests.   In  the
+       -2     Disable  HTTP  204 response to '/generate_204' requests.  In the
               event that Chrome detects network issues that might be caused by
-              a captive portal, Chrome  will  make  a  cookieless  request  to
+              a  captive  portal,  Chrome  will  make  a cookieless request to
               http://www.gstatic.com/generate_204 and check the response code.
-              If that request is redirected, Chrome  will  open  the  redirect
+              If  that  request  is  redirected, Chrome will open the redirect
               target in a new tab on the assumption that it's a login page.
 
        -A PORT
-              Specify  a  port  where administrative URIs will be accepted and
-              processed. If specified,  URIs  '/servstats',  '/servstats.txt',
-              '/log=LEVEL'  (but  not '/ca.crt') are only allowed on this port
+              Specify a port where administrative URIs will  be  accepted  and
+              processed.  If  specified,  URIs '/servstats', '/servstats.txt',
+              '/log=LEVEL' (but not '/ca.crt') are only allowed on  this  port
               and over HTTPS. Default is none.
 
               When not specified, these URIs are allowed on any ports and work
-              over  both  HTTP  and  HTTPS. An admin port facilitates firewall
+              over both HTTP and HTTPS. An  admin  port  facilitates  firewall
               rules to impose better control over who could access these URIs.
 
        -B [CERT_FILE]
               Conduct crypto and disk benchmark. If optional CERT_FILE is pro-
               vided, it is looked up in CERT_PATH and used instead.
 
-              The  benchmark  repeats  the process of generating certficate to
-              disk and loading certificate from disk. The same time  sensitive
-              routines  from normal operation are re-used and measured to pro-
-              vide an estimate of performance. The result is mainly  good  for
-              comparing  CPU  power.  Disk  access  is a little portion of the
+              The benchmark repeats the process of  generating  certficate  to
+              disk  and loading certificate from disk. The same time sensitive
+              routines from normal operation are re-used and measured to  pro-
+              vide  an  estimate of performance. The result is mainly good for
+              comparing CPU power. Disk access is  a  little  portion  of  the
               total time.
 
               When a new client connects, a certificate lookup is performed in
-              cache  and then CERT_PATH. If not found in both, the certificate
-              will be generated asychronously. The generation is  time  expen-
-              sive  but  considered a rare event. If not in cache but on disk,
+              cache and then CERT_PATH. If not found in both, the  certificate
+              will  be  generated asychronously. The generation is time expen-
+              sive but considered a rare event. If not in cache but  on  disk,
               the certificate is loaded into cache. The loading is less expen-
               sive but yet consist a sizeable portion of total overhead before
               the client can actually send its requests.
 
-              With SSL cache and session resumption in v2.1.0,  load  certifi-
+              With  SSL  cache and session resumption in v2.1.0, load certifi-
               cates from disk is also considered rare events.
 
        -c CERT_CACHE_SIZE
-              Specify  the maximum number of certificates to be cached in mem-
-              ory. More cache certificates imply higher maximum RAM usage.  If
+              Specify the maximum number of certificates to be cached in  mem-
+              ory.  More cache certificates imply higher maximum RAM usage. If
               omitted, default is 100.
 
        -f     Stay in foreground. Do not daemonize the process.
 
        -k HTTPS_PORT
-              Specify  a  port  pixelserv-tls  shall accept HTTPS connections.
-              This option can be set multiple times to specify more  than  one
+              Specify a port pixelserv-tls  shall  accept  HTTPS  connections.
+              This  option  can be set multiple times to specify more than one
               port.  If omitted, default is 443.
 
        -l     For backward compatibility. Equivalent to '-l 4'.
 
        -l LEVEL
-              Set  log level. Messages will be output to syslog. pixelserv-tls
+              Set log level. Messages will be output to syslog.  pixelserv-tls
               has six tiers of logging with increasing verbosity. 0 - critical
               1 -error 2 - warning 3 - notice 4 - info 5 debug. To log request
-              URLs and POST contents, set level to 4 or  higher.  If  omitted,
+              URLs  and  POST  contents, set level to 4 or higher. If omitted,
               default is set to 1.
 
        -n IFACE
-              The  network interface pixelserv-tls shall listen on. If omitted
-              and no ip_addr or hostname specified, pixelserv-tls will  listen
+              The network interface pixelserv-tls shall listen on. If  omitted
+              and  no ip_addr or hostname specified, pixelserv-tls will listen
               on all interfaces.
 
        -o SELECT_TIMEOUT
-              Specify  the  amount  of  time  in  seconds  select() and recv()
-              syscalls used  in  pixelserv-tls  shall  wait  for  data.  After
-              SELECT_TIMEOUT  seconds  and  still  no data from network, these
-              syscalls will return. Default is 1 second.
+              Deprecated since v2.2.1.
 
        -O KEEPALIVE_TIME
               Set the minimum amount of time in seconds that a  HTTP/1.1  per-
@@ -154,8 +146,20 @@ OPTIONS
               'nobody' or 'USER' if '-u USER' is set  should  have  read/write
               permission to CERT_PATH.
 
-
 SUPPORTED URI/API
+   /ca.crt
+       Retrieve  ca.crt  file  located in CERT_PATH. On mobile client devices,
+       the OS will prompt you and guide you through the installation of the CA
+       cert.
+
+   /favicon.ico
+       pixelserv-tls favicon.
+
+   /log=LEVEL
+       Change  the  log  LEVEL  without  restarting pixelserv-tls. LEVEL is an
+       integer between 0 and 5 inclusive. The same definition  as  in  command
+       line option `-l LEVEL`. See above.
+
    /servstats /servstats.txt
        Retrieve  the  servstats  page  in  HTML and plain text formats respec-
        tively.
@@ -164,22 +168,10 @@ SUPPORTED URI/API
 
        This will retrieve the servstats page in plain text.
 
-   /ca.crt
-       Retrieve ca.crt file located in CERT_PATH. On  mobile  client  devices,
-       the OS will prompt you and guide you through the installation of the CA
-       cert.
-
-   /log=LEVEL
-       Change the log LEVEL without  restarting  pixelserv-tls.  LEVEL  is  an
-       integer  between  0  and 5 inclusive. The same definition as in command
-       line option `-l LEVEL`. See above.
-
-
 SERVSTATS COUNTERS
        Servstats counters measure various aspect of pixelserv-tls  operations.
        Most  counters  are  self-explanatory on the servstats page, accessible
        through URI '/servstats'. More subtle counters are described below.
-
 
    Service Threads
        A service thread is responsible for one HTTP/1.1 persistent connection.
@@ -204,7 +196,6 @@ SERVSTATS COUNTERS
 
        krq    This counter registers the largest number of requests ever  pro-
               cessed by one service thread.
-
 
    TLS Handshake
        A  new  client  connecting  to pixelserv-tls over HTTPS has to pass TLS
@@ -241,21 +232,50 @@ SERVSTATS COUNTERS
               online sources. Check client ip and port to catch the  provoking
               apps on client devices.
 
-       uce    When  a  TLS handshake fails due to the client not recognise the
-              server cert, this counter is incremented  by  one.  Very  likely
-              such  cases  are  of  dubious nature. A client may be purposedly
-              coded to check the server cert against  stored  fingerprint.  If
-              mismatch,  the  client  refuses to proceed. This is alarming and
-              often indicates a client attempts to connect to a rogue  server.
+       ucb    Clients  report "bad certificate" on the server certificate pre-
+              sented by pixelserv-tls and then shuts down the connection. Usu-
+              ally this indicates a client is proactively checking the certfi-
+              ciate's fingerprint against its hardcoded data.  More  and  more
+              apps  are  doing  so  to  not  exposing their upload contents to
+              users.
+
+       uce    When a TLS handshake fails due to the client not  recognise  the
+              server  cert,  this  counter  is incremented by one. Very likely
+              such cases are of dubious nature. A  client  may  be  purposedly
+              coded  to  check  the server cert against stored fingerprint. If
+              mismatch, the client refuses to proceed. This  is  alarming  and
+              often  indicates a client attempts to connect to a rogue server.
               Users should turn on log LEVEL 2. Catch the client ip and server
-              name in syslog and proceed with similar investigation  steps  as
+              name  in  syslog and proceed with similar investigation steps as
               in uca.
 
+       ush    Similiar to ucb but the clients abruptly shuts down the  connec-
+              tion without providing any reason.
+
+   Other TLS related events
+       v13 v12 v10
+              Indicates  number  of  HTTPS  requests that are transmitted in a
+              particular TLS version, v1.3, v1.2 and v1.0 respectively.
+
+       zrt    Indicates number of HTTPS requests that are transmitted  in  TLS
+              1.3  Early Data aka zero round-trip or 0-RTT. This significantly
+              speeds up the  first  request  on  a  resumed  HTTPS  connection
+              between a client and pixelserv-tls.
+
+   Flags next to version string
+       tfo    Indicates  support  for TCP Fast Open that is available on Linux
+              kernel >= 3.7 and recent macOS and  Windows.  If  this  flag  is
+              missing,  then TCP Fast Open is not supported in your version of
+              pixelserv-tls.
+
+       tls1_3 Indicates support for TLS 1.3 that is automatically enabled when
+              pixelserv-tls  is  linked  to OpenSSL >= v1.1.1. If this flag is
+              missing, then TLS 1.3 is not available in your version  of  pix-
+              elserv-tls.
 
 AUTHOR
        This   manpage   is   authored   by   kvic   (aka   kvic-z  on  GitHub)
        https://kazoo.ga/pixelserv-tls/
-
 
 HISTORY
        pixelserv first appeared on Internet around 2003.  About  30  lines  of
@@ -271,16 +291,14 @@ HISTORY
        tionality, and has since undergone extensive optimization for speed and
        lightweight.
 
-
 COPYRIGHT
-       Copyright (C) 2015-2018 kvic aka kvic-z on GitHub
+       Copyright (C) 2015-2019 kvic aka kvic-z on GitHub
        Copyright (C) 2013-2015 HunterZ on GitHub
        Copyright (C) 2009-2013 mstombs on GitHub
 
        This is free software; see the source for copying conditions.  There is
        NO warranty;  not  even  for  MERCHANTABILITY  or FITNESS FOR A PARTIC-
        ULAR PURPOSE.
-
 
 BUGS
    Reporting Bugs
@@ -289,9 +307,6 @@ BUGS
 
    Known Bugs
        None at the moment
-
-
-
 
                                                               PIXELSERV-TLS(1)
 </pre>
