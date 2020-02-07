@@ -40,6 +40,13 @@ In option 2, both port 80 and 443 are now available to _pixelserv-tls_. Recommen
 
 Make a feature request to Pi-Hole. Allow users to customise the HTTP port where Dashboard will be served. And/or additionally allow users to customise the IPv4 address where blocked domains will resolve to when `BLOCKINGMODE` is `NO-IPDATA-AAAA`.
 
+Actually, this is already possible. After setting up pihole, you can change the ip-address in /etc/pihole/setupVars.conf. In my case I am running the pihole-admin via ip 192.168.1.254 and pixelserv-tls on 192.168.1.253.
+Change the line in the conf-file to:
+IPV4_ADDRESS=192.168.1.253/24
+
+Now, pihole redirects to this ip-address, which is where pixelserv-tls is listening on. 
+You need to configure lighttpd to only listen to 192.168.1.254 (or in my case apache2 as I am serving pihole via a virtual host).  
+
 ## Option 4
 
 Recommended for users who do not need Pi-Hole GUI/Dashboard and are comfortable with Pi-Hole CLI.
