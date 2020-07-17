@@ -22,7 +22,7 @@ Simply run _pixelserv-tls_ on the same network interface (and hence IPv4) as Pi-
 
 Recommended for users who need Pi-Hole's GUI/Dashboard.
 
-Change Pi-Hole's lighttpd (or nginx) to listen on a port other than 80 for HTTP e.g. use 8080. This implies you'll be accessing Pi-Hole's Dashboard with a slightly modified URL like `http://<pihole IP>:8080/admin`. The lighttpd config is at `/etc/lighttd/lighttpd.conf` and the line requiring change is similar to below:
+Change Pi-Hole's lighttpd (or nginx) to listen on a port other than 80 for HTTP e.g. use 8080. This implies you'll be accessing Pi-Hole's Dashboard with a slightly modified URL like `http://<pihole IP>:8080/admin`. The lighttpd config is at `/etc/lighttpd/lighttpd.conf` and the line requiring change is similar to below:
 ```
 server.port = 8080
 ```
